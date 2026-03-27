@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-system"
+version = "0.1.0"
+description = "Multi-agent AI software development pipeline"
+requires-python = ">=3.10"
+authors = [
+    {name = "Ahmed", email = "ahmed@example.com"}
+]
+license = {text = "MIT"}
+
+dependencies = [
+    # LangChain & LangGraph
+    "langgraph>=0.1.0",
+    "langchain-core>=0.1.0",
+    "langchain-community>=0.0.1",
+    "langchain>=0.1.0",
+
+    # Database
+    "sqlalchemy[asyncio]>=2.0.0",
+    "psycopg2-binary>=2.9.0",
+    "alembic>=1.13.0",
+
+    # Local Models
+    "ollama>=0.1.0",
+    "ctransformers>=1.0.0",
+
+    # UI & Web
+    "streamlit>=1.28.0",
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+
+    # API & Cloud
+    "anthropic>=0.7.0",
+    "httpx>=0.25.0",
+
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.0",
+    "loguru>=0.7.0",
+    "tenacity>=8.2.0",
+    "tqdm>=4.66.0",
+
+    # Testing (optional, for development)
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.1.0",
+    "mypy>=1.7.0",
+]
+
+[project.urls]
+repository = "https://github.com/user/multi-agent-system"
+documentation = "https://github.com/user/multi-agent-system/wiki"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.black]
+line-length = 120
+target-version = ["py310", "py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 120
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

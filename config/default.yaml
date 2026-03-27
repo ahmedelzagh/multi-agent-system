@@ -1,0 +1,143 @@
+# Multi-Agent System Configuration
+
+# Database
+database:
+  driver: "postgresql"
+  host: "localhost"
+  port: 5432
+  user: "multi_agent"
+  password: "change_me_in_production"
+  database: "multi_agent_dev"
+  echo: false  # Set to true for SQL logging
+
+# LLM Models
+models:
+  planner:
+    model_id: "mistral:7b"
+    model_name: "Mistral-7B"
+    type: "llm"
+    quantization: "Q4_K_M"
+    vram_mb: 5500
+    timeout_seconds: 30
+    fallback_to_cloud: true
+    cloud_model: "claude-3-5-sonnet-20241022"
+
+  coder:
+    model_id: "mistral:7b-instruct"
+    model_name: "Mistral-7B-Instruct"
+    type: "llm"
+    quantization: "Q4_K_M"
+    vram_mb: 5500
+    timeout_seconds: 60
+    fallback_to_cloud: true
+    cloud_model: "claude-3-5-sonnet-20241022"
+
+  reviewer:
+    model_id: "mistral:7b-instruct"
+    model_name: "Mistral-7B-Instruct"
+    type: "llm"
+    quantization: "Q4_K_M"
+    vram_mb: 5500
+    timeout_seconds: 30
+    fallback_to_cloud: true
+    cloud_model: "claude-3-5-sonnet-20241022"
+
+  executor:
+    model_id: "phi:3"
+    model_name: "Phi-3"
+    type: "llm"
+    quantization: "Q4_K_M"
+    vram_mb: 2500
+    timeout_seconds: 20
+    fallback_to_cloud: false
+
+# Ollama Configuration
+ollama:
+  base_url: "http://localhost:11434"
+  models_dir: "~/.ollama/models"
+  pull_on_startup: true
+
+# Resource Management
+resources:
+  vram_budget_mb: 11000  # Leave 1GB headroom on 12GB card
+  max_concurrent_agents: 2
+  model_preload_next: true  # Preload next agent's model while current runs
+
+# Agent Configuration
+agents:
+  planner:
+    model: "mistral:7b"
+    enabled: true
+    timeout: 30
+    max_retries: 1
+
+  coder:
+    model: "mistral:7b-instruct"
+    enabled: true
+    timeout: 60
+    max_retries: 2
+
+  reviewer:
+    model: "mistral:7b-instruct"
+    enabled: true
+    timeout: 30
+    max_retries: 1
+
+  executor:
+    model: "phi:3"
+    enabled: true
+    timeout: 20
+    max_retries: 0
+
+# Workflow Configuration
+workflow:
+  max_iterations_per_task: 3  # Prevent infinite loops
+  loop_escalation_threshold: 2  # Escalate to human after 2 rejections
+  task_timeout_minutes: 30
+  checkpoint_before_deployment: true
+  auto_deploy_to_staging: true
+  require_approval_for_production: true
+
+# Cloud API Configuration (Fallback)
+cloud_api:
+  provider: "anthropic"
+  api_key_env_var: "ANTHROPIC_API_KEY"
+  timeout_seconds: 120
+  max_tokens: 4096
+  fallback_on_local_timeout: true
+  local_timeout_threshold: 15  # seconds
+
+# Logging
+logging:
+  level: "INFO"
+  format: "json"  # json or text
+  file: "logs/multi_agent.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# Monitoring & Cost Tracking
+monitoring:
+  track_inference_costs: true
+  daily_cost_budget_usd: 10.0
+  alert_on_budget_exceeded: true
+  log_every_inference: true
+
+# UI Configuration
+ui:
+  streamlit:
+    theme: "dark"
+    port: 8501
+    host: "localhost"
+
+# Project Scanning
+project_scanning:
+  enabled: true
+  context_cache_ttl_seconds: 3600
+  scan_on_startup: true
+  watch_for_changes: true
+
+# File & Context Settings
+context:
+  max_context_window_tokens: 4000
+  reserve_for_output_tokens: 1000
+  file_chunk_size: 2000
