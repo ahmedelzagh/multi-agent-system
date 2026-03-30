@@ -4,6 +4,22 @@ A collaborative AI software development system where multiple agents (Planner, C
 
 **Status**: MVP (v0.1.0) - Core workflow functional, ready for local testing
 
+## ⭐ AI Governance Framework
+
+This system uses a **governance-first approach** to ensure reliable, consistent agent behavior. All agents follow explicit rules and standards.
+
+**Start here:** [`/ai/README.md`](./ai/README.md) - Index of all governance documents
+
+Key documents:
+- [`/ai/global.md`](./ai/global.md) - System-wide rules (VRAM, loops, error handling)
+- [`/ai/code-style.md`](./ai/code-style.md) - Coding standards & conventions
+- [`/ai/review.md`](./ai/review.md) - Code review criteria (Reviewer agent)
+- [`/ai/agent-behavior.md`](./ai/agent-behavior.md) - How each agent should behave
+- [`/ai/api-conventions.md`](./ai/api-conventions.md) - Data structures & protocols
+- [`/ai/deploy.md`](./ai/deploy.md) - Deployment & monitoring process
+
+**Why governance matters:** With explicit rules, agents produce consistent, predictable outputs. Without it, every task requires manual feedback loops.
+
 ## Features
 
 - **Multi-Agent Architecture**: Planner, Coder, Reviewer, Executor work in concert
